@@ -35,6 +35,10 @@
 
 [MuJoCo 4.0.0](https://github.com/google-deepmind/mujoco/releases/tag/4.0.0)은 2026-11-06 공개됐다. upstream은 Studio/Filament viewer·SDK, implicit deformables, speculative contacts와 `mujoco-core`+optional component 패키지 구조를 소개한다. Python 3.10 지원 중단 및 일부 soft-body API 제거/대체가 있으므로 [4.0 발표·migration 안내](https://github.com/google-deepmind/mujoco/discussions/3773)를 확인하고 기존 MJCF·plugin·bridge를 고정 버전에서 비교한다. 소스는 Apache-2.0; 문서와 모델 자산 조건은 별도 확인한다. 이 release는 물리 정확도 또는 실기 sim-to-real 성공의 보증이 아니다.
 
+## MuJoCo Playground 1.0.1
+
+[MuJoCo Playground v1.0.1](https://github.com/google-deepmind/mujoco_playground/releases/tag/v1.0.1)은 2026-11-09 공개됐다(주간 노트 W47에서 빠져 W48에 누락을 보완). 고정 [1.0.1 changelog](https://reaf-sim.readthedocs.io/en/v1.0.1/playground/changelog.html)에 SO-101/YAM follower와 body tracking measurement API, finite-horizon timeout bootstrap 기본값, partial reset 상태 진행, Linux CUDA 13 PyTorch runtime dependency 변경이 명시됐다. 코드 license는 Apache-2.0이며 robot asset·dataset 권리는 개별 확인한다. 새 환경에서 API·reset·학습 return 처리 및 CUDA runtime을 검증한다. 공식 paired sim/real 예제에 Fairino FR3는 포함된 것으로 확인되지 않았다. Playground policy는 실제 장비의 제어 안전 근거가 아니다.
+
 ## 기준 링크
 
 - [MuJoCo 문서](https://mujoco.readthedocs.io/en/stable/)

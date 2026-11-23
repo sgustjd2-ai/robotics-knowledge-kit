@@ -33,3 +33,9 @@ upstream [#3719](https://github.com/ros-controls/ros2_control/pull/3719)에서 c
 ### controller-manager clock 변경 (2026-11-10)
 
 [ros2_control #3754](https://github.com/ros-controls/ros2_control/pull/3754)는 cycle 안에서 반복 조회하던 clock/time 객체를 한 번씩만 얻도록 바꾸며 master, [Jazzy #3773](https://github.com/ros-controls/ros2_control/pull/3773), [Kilted #3774](https://github.com/ros-controls/ros2_control/pull/3774)에 병합됐다. PR의 mock/no-op benchmark는 10·30 controller일 때 각각 약 20%·25% 감소를 보고했지만 production workload의 보장은 아니다. `libstatistics_collector` 제거 [#3772](https://github.com/ros-controls/ros2_control/pull/3772)는 Rolling/master 대상이므로 distro와 package dependency를 확인한다. #3745의 backward-clock fix와 #3721 shutdown fix는 별도 open PR로 남아 있다(2026-11-16 확인).
+
+### multi-robot 동기화, interface mapping 및 Cartesian 제한 추적 (2026-11-23)
+
+- `ros2_controllers` [#2756](https://github.com/ros-controls/ros2_controllers/pull/2756)은 master 대상 open PR로, 상위 chainable `JointTrajectoryController`가 한 trajectory timeline을 각 robot JTC의 reference interface에 제공하는 제안이다. 작성자의 mock-hardware 측정치는 실제 장비 보증이 아니다. merge와 배포판 backport 확인 전에는 production 기능으로 가정하지 않는다.
+- Jazzy 대상 [#2755](https://github.com/ros-controls/ros2_controllers/pull/2755)는 `JointState`에 사용자 mapped interface를 싣되 `DynamicJointState`에는 원본 이름을 보존하는 미병합 제안이다. 리뷰에서 mapped target interface의 우선순위와 NaN 가능성이 지적됐다. 표준/사용자 interface 이름이 충돌하는 장비에서는 두 메시지와 원본 hardware state를 비교한다.
+- [#2757](https://github.com/ros-controls/ros2_controllers/issues/2757)은 multi-waypoint Cartesian spline의 제한 초과/overshoot를 다루는 open issue다. 보고된 수치(최고 속도 약 30% 초과)는 해당 재현 사례이며 범용 worst-case 경계가 아니다. 외부 안전 정지·속도 감시, trajectory별 peak 속도 검증을 제어기 설정값과 별도로 유지한다.

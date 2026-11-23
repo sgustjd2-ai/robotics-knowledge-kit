@@ -1,6 +1,6 @@
 # 출처 등록부
 
-최근 전체 점검: 2026-11-16. 개별 항목의 확인일은 각 행을 기준으로 하며, 버전과 기능은 변경 전 원문을 다시 확인한다.
+최근 전체 점검: 2026-11-23. 개별 항목의 확인일은 각 행을 기준으로 하며, 버전과 기능은 변경 전 원문을 다시 확인한다.
 
 | 출처 | 유형/분야 | 현재 확인한 내용 | 신뢰·갱신 메모 |
 |---|---|---|---|
@@ -46,6 +46,9 @@
 | [ros2_control #3719](https://github.com/ros-controls/ros2_control/pull/3719) · [Jazzy #3746](https://github.com/ros-controls/ros2_control/pull/3746) · [Kilted #3747](https://github.com/ros-controls/ros2_control/pull/3747) | upstream 수정 / controller parameter YAML | #3719 master merge 2026-11-02; Jazzy/Kilted backport merge 확인 | 2026-11-09 확인. 저장소 merge가 배포 패키지에 즉시 포함됨을 보장하지 않으므로 설치 버전 changelog와 실제 nested YAML을 검증 |
 | [ros2_control issue #3716](https://github.com/ros-controls/ros2_control/issues/3716) · [fix PR #3721](https://github.com/ros-controls/ros2_control/pull/3721) · [clock PR #3745](https://github.com/ros-controls/ros2_control/pull/3745) | upstream 이슈/열린 PR / 제어 lifecycle·simulation time | #3716 shutdown race 대응 #3721 및 backward clock jump/reset 대응 #3745는 2026-11-09 확인 시 모두 open | 수정 제안은 현행 released 동작이 아님. shutdown race와 reset 복구를 mock/simulator integration test로 다루고 병합·배포판 backport를 추적 |
 | [ros2_control #3754](https://github.com/ros-controls/ros2_control/pull/3754) · [Jazzy #3773](https://github.com/ros-controls/ros2_control/pull/3773) · [Kilted #3774](https://github.com/ros-controls/ros2_control/pull/3774) · [#3772](https://github.com/ros-controls/ros2_control/pull/3772) | upstream merge / controller manager 성능·의존성 | #3754 clock 조회를 cycle당 한 번으로 정리해 master와 Jazzy/Kilted backport에 2026-11-10 병합; #3772는 Rolling/master에서 `libstatistics_collector` 의존성 제거 | 2026-11-16 확인. repo branch merge가 설치 binary에 포함됨을 보장하지 않음. #3754 성능 수치는 mock/no-op benchmark 사례로 한정 |
+| [Nav2 Humble 1.1.20](https://github.com/ros-navigation/navigation2/releases/tag/1.1.20) · [upstream releases](https://github.com/ros-navigation/navigation2/releases) · [LICENSE](https://github.com/ros-navigation/navigation2/blob/main/LICENSE) | 공식 upstream release / ROS 2 navigation | 2026-11-17 공개. 공식 설명은 Humble Route Server binary builds hot-fix | 2026-11-23 확인. Nav2 upstream Apache-2.0. 실제 binary 반영 여부와 상세 적용 범위는 패키지 changelog/runtime에서 확인 |
+| [`ros2_controllers` #2756](https://github.com/ros-controls/ros2_controllers/pull/2756) · [#2755](https://github.com/ros-controls/ros2_controllers/pull/2755) · [#2757](https://github.com/ros-controls/ros2_controllers/issues/2757) | 공식 upstream PR/issue / 제어기 인터페이스·속도 제한 | #2756 chainable multi-robot JTC 제안(master, open); #2755 raw interface명 보존·mapping 충돌 변경(Jazzy, open); #2757 Cartesian spline에서 속도 초과/overshoot 보고(open) | 2026-11-23 확인. 미병합 PR/이슈이므로 현행 released behavior로 취급하지 않는다. #2755 review 지적 및 #2757 제한 초과를 mock/실기 적용 전 별도 확인. 안전 제한으로 가정하지 말 것 |
+| [MuJoCo Playground v1.0.1 release](https://github.com/google-deepmind/mujoco_playground/releases/tag/v1.0.1) · [1.0.1 changelog](https://reaf-sim.readthedocs.io/en/v1.0.1/playground/changelog.html) · [LICENSE](https://github.com/google-deepmind/mujoco_playground/blob/main/LICENSE) | 공식 upstream release/docs / MuJoCo simulation·robot learning | release 2026-11-09, changelog 2026-11-08. follower/body tracking 측정 API, finite horizon 기본값, partial reset, Linux CUDA 13 runtime 의존성 갱신 | 2026-11-23 확인. 코드 Apache-2.0, 각 asset/data 권리 별도 확인. 공식 paired robot 예시에서 Fairino FR3 지원은 확인하지 못함; CUDA/Python 등 고정 환경과 API migration 점검 |
 
 ## 평가용 리포지토리 체크
 
