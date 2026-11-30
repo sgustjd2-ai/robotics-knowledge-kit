@@ -28,3 +28,11 @@
 ### 최근 공개 데이터 예시: NVIDIA GRAIL
 
 [GRAIL dataset card](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Locomanipulation-GRAIL)는 Unitree G1용 simulation locomotion/manipulation trajectory를 제공하며, 2026-11-10 `stair_p3`/`stair_p4` 계단 모션 추가를 기록한다. 카드 라이선스는 CC BY-NC 4.0이므로 비상업 연구 참고로만 다루고 상업 목적 사용에는 권하지 않는다. 6축 팔 실기 trajectory가 아니며 [6축 데이터셋 사전](../datasets/6dof-arm-dataset-dictionary.md)의 대체 항목이 아니다.
+
+### 조작 robustness 데이터: RoboPRO (2026-11-30)
+
+[RoboPRO](https://arxiv.org/abs/2611.26971)와 [Hugging Face dataset](https://huggingface.co/datasets/RoboPRO/RoboPRO_data)은 단일 Aloha-Agilex 양팔 장비에서 얻은 80 task, 15,999 teleoperation episode(약 3.73M frames, 50 Hz, 3 RGB cameras)와 시각/언어/물체 perturbation benchmark를 제공한다. Action/state는 팔당 7 DoF를 합친 14차원이며 LeRobot v2.1 형식, dataset license CC BY 4.0이다. 코드 MIT, 수정된 simulation runtime MIT, OpenPI submodule Apache-2.0이고 assets/CuRobo의 이용 조건은 별도다. cluttered scene robustness와 비표적 접촉 평가 후보로 검토한다. 단일 고정 실험실·short-horizon tabletop 자료라 navigation/contact-rich insertion을 평가하지 않으며, Franka/FR3 6축 action으로 직접 재생할 수 없다.
+
+### Agentic Real-to-Sim 환경: RoboUniverse-10K (2026-11-30)
+
+[arXiv preprint](https://arxiv.org/abs/2611.31002)와 [프로젝트 자료](https://lab.einsia.ai/robo-universe/)는 real video 기반 10,807 Isaac Sim 5.1 환경(Franka 4,132, AgileX dual-arm 6,675)과 500개 held-out 평가를 설명한다. [평가 코드](https://github.com/Einsia/RoboUniverse-10K)는 Apache-2.0이고 [모델 카드](https://huggingface.co/Einsia/RoboUniverse-35B-A3B)는 Apache-2.0을 표시하지만 base model terms를 확인한다. dataset card에는 license가 표시되지 않았고 NVIDIA Isaac Sim EULA도 적용되므로 회사 이용 전 데이터와 asset 권리를 확인한다. 저자 benchmark 숫자는 독립 검증 결과가 아니다. 이 프로젝트는 tool-using coding agent가 Python controller를 작성·실행하고 verifier가 시뮬레이션 결과를 확인하는 구조 연구에 참고한다. 직접 action 출력 제어나 FR3 실기 검증 자료는 아니다.
