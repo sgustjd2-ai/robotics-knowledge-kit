@@ -36,3 +36,9 @@
 ### Agentic Real-to-Sim 환경: RoboUniverse-10K (2026-11-30)
 
 [arXiv preprint](https://arxiv.org/abs/2611.31002)와 [프로젝트 자료](https://lab.einsia.ai/robo-universe/)는 real video 기반 10,807 Isaac Sim 5.1 환경(Franka 4,132, AgileX dual-arm 6,675)과 500개 held-out 평가를 설명한다. [평가 코드](https://github.com/Einsia/RoboUniverse-10K)는 Apache-2.0이고 [모델 카드](https://huggingface.co/Einsia/RoboUniverse-35B-A3B)는 Apache-2.0을 표시하지만 base model terms를 확인한다. dataset card에는 license가 표시되지 않았고 NVIDIA Isaac Sim EULA도 적용되므로 회사 이용 전 데이터와 asset 권리를 확인한다. 저자 benchmark 숫자는 독립 검증 결과가 아니다. 이 프로젝트는 tool-using coding agent가 Python controller를 작성·실행하고 verifier가 시뮬레이션 결과를 확인하는 구조 연구에 참고한다. 직접 action 출력 제어나 FR3 실기 검증 자료는 아니다.
+
+### Humanoid instruction-following 데이터: HuGEM (2026-12-07)
+
+[HuGEM 논문](https://arxiv.org/abs/2612.05026)은 2026-12-03 제출된 preprint로, real-world humanoid manipulation 33,365 demonstrations, 4 task families 및 각 behavior의 goal-level/execution-level 지시 쌍을 소개한다. 연구 질문은 지시의 구체성 변경에 따른 전이와 hand choice/handover 같은 실행 세부의 준수 여부를 task success와 분리해 평가하는 것이다. arXiv 초록은 dataset 공개 예정이라고 하지만 조사일에 실제 download revision과 dataset license를 확인하지 못했다. 공개·사용권 확인 전에는 데이터 사전에 검증된 dataset으로 등록하지 않는다.
+
+학습·평가 파이프라인에서는 task completion과 instruction constraint compliance를 별도 지표로 두는 아이디어에 참고한다. 프롬프트 조건에 hand choice, handover, 단계 순서 등 작업 실행 제약을 두고 결과를 독립 채점한다. 해당 결과는 저자 보고이며 FR3 또는 6축 단일 팔 호환성 근거가 아니다.

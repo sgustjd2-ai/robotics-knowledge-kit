@@ -1,9 +1,13 @@
 # 출처 등록부
 
-최근 전체 점검: 2026-11-30. 개별 항목의 확인일은 각 행을 기준으로 하며, 버전과 기능은 변경 전 원문을 다시 확인한다.
+최근 전체 점검: 2026-12-07. 개별 항목의 확인일은 각 행을 기준으로 하며, 버전과 기능은 변경 전 원문을 다시 확인한다.
 
 | 출처 | 유형/분야 | 현재 확인한 내용 | 신뢰·갱신 메모 |
 |---|---|---|---|
+| [HuGEM 논문](https://arxiv.org/abs/2612.05026) | arXiv preprint / humanoid manipulation·instruction following | 2026-12-03 제출. 저자 초록 기준 33,365 real-world demonstrations, 4 task families, behavior당 goal-level/execution-level 지시쌍 | 2026-12-07 확인. 논문은 공개 예정이라고 하지만 실제 dataset revision 및 dataset license 미확인. 공개·사용권 확인 전에는 다운로드 가능/상업 사용 가능으로 표시하지 않음 |
+| [ros2_control #3879](https://github.com/ros-controls/ros2_control/pull/3879) · [#3878](https://github.com/ros-controls/ros2_control/pull/3878) | upstream open PR / controller manager·realtime | #3879 failed load 뒤 statistics callback use-after-free 수정; #3878 예약 CPU core에 realtime thread 배치 제안 | 2026-12-07 확인. 둘 다 master 대상 미병합 제안이며 #3878 일부 CI 실패 표시. 작성자 테스트 결과를 upstream merge나 배포판 기능으로 간주하지 않음 |
+| [ros2_controllers #2833](https://github.com/ros-controls/ros2_controllers/pull/2833) · [#2834](https://github.com/ros-controls/ros2_controllers/pull/2834) | upstream open PR / trajectory·steering control | #2833 Cartesian trajectory future start/handover; #2834 reference timeout traction deceleration | 2026-12-07 확인. #2833 master 대상 open PR, #2834는 `steering-add-limiter` feature branch 대상. 실제 배포 전 target distro·branch와 stop response 검증 |
+| [OpenCV releases](https://github.com/opencv/opencv/releases) · [LeRobot releases](https://github.com/huggingface/lerobot/releases) · [Nav2 releases](https://github.com/ros-navigation/navigation2/releases) · [Gazebo Sim releases](https://github.com/gazebosim/gz-sim/releases) · [Isaac Lab releases](https://github.com/isaac-sim/IsaacLab/releases) · [MuJoCo releases](https://github.com/google-deepmind/mujoco/releases) · [MuJoCo Playground releases](https://github.com/google-deepmind/mujoco_playground/releases) | upstream release trackers / vision·learning·navigation·simulation | 2026-12-07 확인 당시 최신 표기: OpenCV 5.1.0, LeRobot v0.7.0, Nav2 1.5.3/1.3.14/1.1.20, Gazebo Sim Jetty 10, Isaac Lab v3.0.0, MuJoCo 4.0.1, Playground v1.1.0 | 비교 구간 2026-11-30~12-07 신규 정식 release를 확인하지 못함. Blender release page는 열람 불가로 이번 확인에서 제외. 버전/배포판별 지원은 각 release note로 재검증 |
 | [KANT Physical AI 커리큘럼](https://kant.spartaclub.kr/ai-physical) | 교육과정 / 전체 | 1–5주 기초(Python, ROS 2, 좌표, OpenCV/LLM), 6–9주 제어·3D vision, 10–15주 자율주행·로봇 AI, 16–19주 다중 로봇·공정, 20–29주 Digital Twin·Sim-to-Real, 프로젝트 | 교육기관 1차 자료. 페이지에 교육 운영 정보도 함께 있어 교육 내용과 홍보성 주장을 구분 |
 | [PinkLAB MuJoCo + ROS 2 워크숍](https://pinklab.art/academy/mujoco-ros2-workshop-1/) | 교육과정 / 실습 | ROS 2 Jazzy·Ubuntu 24.04, MuJoCo bridge, TF·센서, SLAM/Nav2, MoveIt 2·ArUco, LLM 작업 계획 통합 | 실습 과정의 구성 참고. 특정 강좌 방식이 범용 표준을 뜻하지 않음 |
 | [ROS 2 문서](https://docs.ros.org/) | 공식 문서 / ROS 2 | 배포판별 문서 진입점 | 공식. 설치 전 배포판/EOL 상태 점검 |
