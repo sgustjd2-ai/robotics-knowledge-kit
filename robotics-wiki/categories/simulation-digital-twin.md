@@ -39,6 +39,10 @@
 
 [4.0.1 release](https://github.com/google-deepmind/mujoco/releases/tag/4.0.1)은 4.0.0의 sparse Cholesky bug를 수정했다. sparse constraint Jacobian의 Newton solver에서 Hessian factor가 잘못 계산되어 수렴 저하, acceleration 오류, divergence를 일으킬 수 있던 경로다. Windows MuJoCo Studio Web Viewer에 precompiled client도 제공하며, plugin load 실패는 전체 simulator 시작을 중단하지 않고 warning으로 건너뛰도록 바뀌었다. sparse Newton simulation을 쓴다면 결과를 4.0.0과 비교하고, plugin·Windows web viewer packaging도 환경별 확인한다. 코드 Apache-2.0; 각 asset/모델 license는 별도다.
 
+### MuJoCo 4.1.0 (2026-12-01)
+
+[MuJoCo 4.1.0](https://github.com/google-deepmind/mujoco/releases/tag/4.1.0)은 portable 4-wide SIMD와 CPU stepping 최적화를 추가했다. upstream benchmark는 x86-64/ARM64 합산 평균 약 1.4배 개선을 보고하지만, 특정 robot/task 성능 보장은 아니다. 자체 MJCF workload에서 wall-clock·simulated steps/sec·접촉/제약 결과를 함께 비교한다. material RGBA를 sRGB 대신 linear color로 처리해 기존 모델의 표시색이 바뀔 수 있으므로 render 회귀를 확인한다. 코드 license는 Apache-2.0; robot model, plugin, texture 권리는 별도다.
+
 ## MuJoCo Playground 1.1.0
 
 [MuJoCo Playground v1.1.0](https://github.com/google-deepmind/mujoco_playground/releases/tag/v1.1.0)은 2026-11-23 공개됐다. [고정 changelog](https://reaf-sim.readthedocs.io/en/v1.1.0/playground/changelog.html)는 real episode logging의 JSON 기반 MCAP 전환 및 이전 `tf.train.Example` MCAP 비호환, SO-101 serial driver의 `lerobot[feetech]`→`rustypot` 교체, `playground` CLI, Python 3.14/PyTorch 2.15 지원을 기록한다. 기존 로그를 보존하고 변환/재생 경로를 확인하며, SO-101 serial setup 의존성을 검증한다. 코드 Apache-2.0; 로봇 asset/model/data license는 별도 확인한다. Fairino FR3 지원은 확인되지 않았다.

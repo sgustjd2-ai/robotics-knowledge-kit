@@ -1,6 +1,6 @@
 # 6축 로봇팔 데이터셋: 검증된 실무 자료
 
-- 확인일: 2026-10-21
+- 확인일: 2026-12-14
 - 기준: 제작자/기관의 공식 데이터 카드·저장소·논문에서 로봇 구성, 데이터 형식, 규모와 이용 조건을 확인할 수 있는 자료만 핵심 목록에 둔다.
 - 범위: 공개된 조작 데이터. 검색 가능한 모든 HF/GitHub 업로드를 망라하지 않는다. 크기·버전·접근 조건은 변경될 수 있으므로 사용 직전 원문을 재확인한다.
 
@@ -25,6 +25,7 @@
 |---|---|---|
 | [RH20T](https://rh20t.github.io/) · [Cfg별 로봇 표가 있는 논문](https://rh20t.github.io/static/RH20T_paper_compressed.pdf) | 110K+ 실기 조작 시퀀스, RGB-D/IR, 관절각·토크, 6축 F/T 등. 논문 부록에서 Cfg3·Cfg4는 UR5로 기재. Cfg3·4 RGB 묶음은 공식 페이지상 각각 26GB·88GB. | 두 하위 라이선스가 다름: `scene_0001`–`scene_0005`는 CC BY-SA 4.0, `scene_0006`–`scene_0010`는 CC BY-NC 4.0. commercial use는 NC subset에서 금지되고 BY-SA 조건은 별도 준수해야 한다. 얼굴·음성이 포함될 수 있어 개인정보 처리 검토도 필요. 거대/다중 모달 연구에 적합하며 빠른 첫 실험용은 아님. |
 | [DROID](https://droid-dataset.github.io/) · [학술 논문](https://www.roboticsproceedings.org/rss20/p120.pdf) | 실기 Franka Panda 7DoF; 공식 페이지 기준 76K 궤적, 약 350시간, 564 scene, 86 task. RLDS 데이터. | 6축 직접 구동 자료가 아니라 전이/표현 학습 참고용. 논문은 CC BY 4.0 공개를 명시한다. 대용량 저장·전처리 필요. |
+| [SharpaDex v1.0](https://huggingface.co/datasets/Sharpa-Robotics/SharpaDex-v1.0) · [DaP 논문](https://arxiv.org/abs/2612.14378) | 실기 양팔; 팔당 7DoF와 손당 22DoF, 촉각 센서; 59 task, 28,993 episode, 약 300시간 | 6 RGB/tactile video stream, proprioception/action/tactile/language; task/season별 directory, LeRobot v3.0/v2.1 (같은 demonstration의 중복 export); HF listing 7.69 TB | dataset card는 CC BY-NC 4.0이므로 상업 사용 불가. 촉각·양손·contact snippet 연구에만 조건부 참고; FR3/6축 joint action 직접 사용 금지. 정확한 robot model mapping과 내부 재배포 조건은 원문 기준 재검토. |
 
 ## 목적별 선택
 

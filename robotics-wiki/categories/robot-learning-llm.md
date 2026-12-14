@@ -21,7 +21,11 @@
 - [Hugging Face robotics task 검색](https://huggingface.co/tasks/robotics)
 - [Microduck + Isaac Lab 3.0 sim-to-real 예제](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real): 2026-10-21 공개된 소형 biped 보행 정책 학습→평가→ONNX export→실기 배포 사례. 사용 대상 기종/모델 형식과 license는 예제의 실제 코드·모델 카드에서 확인한다. 보행용 biped의 성공이 6축 팔이나 FAIRINO FR3 제어 호환성을 뜻하지 않는다.
 
-## LeRobot v0.7.0 업데이트 (2026-11-05)
+## LeRobot v0.7.1 업데이트 (2026-12-10)
+
+[v0.7.1 release](https://github.com/huggingface/lerobot/releases/tag/v0.7.1)은 Trackio 기본 활성화, custom code 명시적 신뢰 동의, EnvHub environment를 Hub Spaces에서 로드, `LEROBOT_SIM`을 `sim_settings()`로 대체하는 변경을 포함한다. Reachy2 hardware/teleoperator/camera 및 `lerobot[reachy2]` extra를 제거했으므로 Reachy2 시스템은 v0.7.0에 고정한다. 사내 로그가 Hub에 동기화되지 않도록 `--trackio.push_to_hub=false` 또는 `--trackio.enable=false`를 설정하고, custom policy/environment 코드는 검토 후 실행한다. 저장소 code license는 Apache-2.0이며 data/model license는 개별 카드에서 확인한다.
+
+### 이전 주요 변경: LeRobot v0.7.0 (2026-11-05)
 
 [upstream release](https://github.com/huggingface/lerobot/releases/tag/v0.7.0)은 데이터 스트리밍, 원격 추론과 학습/하드웨어 계층을 갱신했지만 v0.6.1에서 설치·학습·추론 API가 크게 바뀌었다. Linux 기본 PyTorch wheel이 CUDA 13이며 NVIDIA driver 580.65 이상을 요구하고, FSDP1→FSDP2/HSDP·W&B→Trackio 등 migration 항목이 있다. 코드는 Apache-2.0(저장소 LICENSE 확인); 각 모델·데이터셋은 개별 카드의 라이선스를 따로 확인한다. FR3 연동은 지원으로 간주하지 말고 해당 driver, 제어 인터페이스와 안전 경계를 별도로 검증한다.
 
@@ -32,6 +36,12 @@
 ### 조작 robustness 데이터: RoboPRO (2026-11-30)
 
 [RoboPRO](https://arxiv.org/abs/2611.26971)와 [Hugging Face dataset](https://huggingface.co/datasets/RoboPRO/RoboPRO_data)은 단일 Aloha-Agilex 양팔 장비에서 얻은 80 task, 15,999 teleoperation episode(약 3.73M frames, 50 Hz, 3 RGB cameras)와 시각/언어/물체 perturbation benchmark를 제공한다. Action/state는 팔당 7 DoF를 합친 14차원이며 LeRobot v2.1 형식, dataset license CC BY 4.0이다. 코드 MIT, 수정된 simulation runtime MIT, OpenPI submodule Apache-2.0이고 assets/CuRobo의 이용 조건은 별도다. cluttered scene robustness와 비표적 접촉 평가 후보로 검토한다. 단일 고정 실험실·short-horizon tabletop 자료라 navigation/contact-rich insertion을 평가하지 않으며, Franka/FR3 6축 action으로 직접 재생할 수 없다.
+
+### 촉각 동작 조각과 coding agent 구성: Dataset as Policy (2026-12-14)
+
+[DaP 논문](https://arxiv.org/abs/2612.14378)은 공개 SharpaDex demonstration을 접촉 전환점으로 나눠 snippet graph를 구성하고, coding agent가 필요한 snippet을 연결해 새 task program을 만드는 연구다. [프로젝트 평가](https://jingliangli.com/DaP/)는 Sharpa North 및 22-DoF hands에서 50 real-robot trials 중 80% 성공을 보고하며 같은 task들의 RAX coding agent 비교군은 18%, π0.5 fine-tuned VLA는 0%라고 보고한다. 표본이 작고 특정 embodiment·실험 조건에 한정된 저자 결과다. 내부 설계에서는 tactile/contact-conditioned skill library와 program-level task planner 간 interface를 참고하되, 생성 code/motion을 검증된 workspace/contact/force/velocity limit, collision checking, watchdog, 독립 E-stop 아래에서 실행한다. 이 방식은 6-axis FR3에서 검증되거나 실시간 servo controller를 대체하지 않는다.
+
+[SharpaDex v1.0](https://huggingface.co/datasets/Sharpa-Robotics/SharpaDex-v1.0)은 2×7-DoF arms, 2×22-DoF dexterous hands와 fingertip tactile sensing을 갖는 실기 양팔 자료로, 28,993 episode/59 tasks/약 300시간을 LeRobot v3.0 및 v2.1로 제공한다(두 export는 같은 시연이므로 중복 집계하지 않음). 7.69 TB로 표시된 대용량이며 task/season별 directory 구조다. dataset license CC BY-NC 4.0으로 상업 사용은 금지된다. 촉각·양손 연구 참고 후보지만 FR3 6축 실기 action으로 직접 재생할 수 없다.
 
 ### Agentic Real-to-Sim 환경: RoboUniverse-10K (2026-11-30)
 
