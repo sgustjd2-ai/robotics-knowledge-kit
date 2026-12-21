@@ -51,6 +51,12 @@
 
 [MuJoCo Playground v1.0.1](https://github.com/google-deepmind/mujoco_playground/releases/tag/v1.0.1)은 2026-11-09 공개됐다(주간 노트 W47에서 빠져 W48에 누락을 보완). 고정 [1.0.1 changelog](https://reaf-sim.readthedocs.io/en/v1.0.1/playground/changelog.html)에 SO-101/YAM follower와 body tracking measurement API, finite-horizon timeout bootstrap 기본값, partial reset 상태 진행, Linux CUDA 13 PyTorch runtime dependency 변경이 명시됐다. 코드 license는 Apache-2.0이며 robot asset·dataset 권리는 개별 확인한다. 새 환경에서 API·reset·학습 return 처리 및 CUDA runtime을 검증한다. 공식 paired sim/real 예제에 Fairino FR3는 포함된 것으로 확인되지 않았다. Playground policy는 실제 장비의 제어 안전 근거가 아니다.
 
+## Isaac Lab 3.1.0 (2026-12-20 확인)
+
+[Isaac Lab v3.1.0](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0)은 2026-12-19 공개됐다. 새 기준 조합은 Isaac Sim 6.3, Python 3.12, PyTorch 2.11/CUDA 13.0, Warp 1.20.1, Newton 1.9.0이다. Isaac Sim/Kit 실행 경로 및 Kit·Rerun visualizer는 3.1부터 deprecated이며 3.2에서 제거 예정이므로, 새 workflow는 문서에 제시된 `uv` CLI와 지원 visualizer/backend 조합으로 검증한다.
+
+주요 추가는 Newton Steel(실험 solver), compiled MDP2, heterogeneous task evaluation, neural dynamics 학습, Newton OptiX 렌더링, foveated camera·hydroelastic tactile·standalone RTX lidar·kit-less XR teleop이다. 속도 배수는 upstream의 선택 task benchmark 결과이므로 FR3/사내 장면의 재현 수치로 간주하지 않는다. Isaac Lab framework license와 Isaac Sim·asset·모델의 별도 사용 조건을 각각 검토하고, backend를 바꿀 때 접촉·센서·trajectory 결과를 대조한다.
+
 ## 기준 링크
 
 - [MuJoCo 문서](https://mujoco.readthedocs.io/en/stable/)

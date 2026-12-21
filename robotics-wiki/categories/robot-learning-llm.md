@@ -37,6 +37,10 @@
 
 [RoboPRO](https://arxiv.org/abs/2611.26971)와 [Hugging Face dataset](https://huggingface.co/datasets/RoboPRO/RoboPRO_data)은 단일 Aloha-Agilex 양팔 장비에서 얻은 80 task, 15,999 teleoperation episode(약 3.73M frames, 50 Hz, 3 RGB cameras)와 시각/언어/물체 perturbation benchmark를 제공한다. Action/state는 팔당 7 DoF를 합친 14차원이며 LeRobot v2.1 형식, dataset license CC BY 4.0이다. 코드 MIT, 수정된 simulation runtime MIT, OpenPI submodule Apache-2.0이고 assets/CuRobo의 이용 조건은 별도다. cluttered scene robustness와 비표적 접촉 평가 후보로 검토한다. 단일 고정 실험실·short-horizon tabletop 자료라 navigation/contact-rich insertion을 평가하지 않으며, Franka/FR3 6축 action으로 직접 재생할 수 없다.
 
+### 시뮬레이션 영상 기반 sim-to-real: RobotDLSS (2026-12-20)
+
+[RobotDLSS](https://arxiv.org/abs/2612.14021)은 2026-12-08 제출, 12-10 v2 수정된 arXiv preprint다. 시뮬레이션 영상과 목표 장면/물체의 소수 실제 reference image로 pixel-aligned video를 생성하는 one-step diffusion renderer를 제안한다. 저자들은 H100에서 14.5 FPS, simulated-only policy training 후 실제 조작 전이 및 SIMPLER 평가 개선을 보고한다. 공개 [MolmoSpaces dataset card](https://huggingface.co/datasets/allenai/RobotDLSS-MolmoSpaces)는 simulator에서 생성된 Franka/Robotiq 작업 521,555 episode, 1.27 TB를 설명한다. 이는 DROID의 실제 기록이 아니며 카드 license는 ODC-BY다. 저자들은 실제 Franka FR3에서 30 paired trials 결과 19/30 대 14/30을 보고했으나 p=0.18로 통계적으로 유의한 차이가 아니라고 명시한다. 이는 저자 평가이지 독립 재현이 아니며, 렌더 사실성이 관절·접촉·충돌의 물리 정확성이나 safety validation을 대신하지 않는다. 프로젝트 code/model terms도 dataset과 따로 확인한다. 6축 실제 시연 dataset이 아니므로 핵심 6DoF 실기 사전에는 추가하지 않는다.
+
 ### 촉각 동작 조각과 coding agent 구성: Dataset as Policy (2026-12-14)
 
 [DaP 논문](https://arxiv.org/abs/2612.14378)은 공개 SharpaDex demonstration을 접촉 전환점으로 나눠 snippet graph를 구성하고, coding agent가 필요한 snippet을 연결해 새 task program을 만드는 연구다. [프로젝트 평가](https://jingliangli.com/DaP/)는 Sharpa North 및 22-DoF hands에서 50 real-robot trials 중 80% 성공을 보고하며 같은 task들의 RAX coding agent 비교군은 18%, π0.5 fine-tuned VLA는 0%라고 보고한다. 표본이 작고 특정 embodiment·실험 조건에 한정된 저자 결과다. 내부 설계에서는 tactile/contact-conditioned skill library와 program-level task planner 간 interface를 참고하되, 생성 code/motion을 검증된 workspace/contact/force/velocity limit, collision checking, watchdog, 독립 E-stop 아래에서 실행한다. 이 방식은 6-axis FR3에서 검증되거나 실시간 servo controller를 대체하지 않는다.
